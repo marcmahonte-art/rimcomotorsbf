@@ -13,9 +13,9 @@ Sources (consultées le 03/12/2026) :
   (rendu latéral HIMLA, fichier header/kp11.png)
 
 Les originaux sont conservés dans assets-officielles/ (hors build).
-Les visuels du showroom proviennent du dossier `voiture/` fourni par Rimco
-et sont copiés dans assets-officielles/voiture/. Les logos de marque sont
-copiés dans assets-officielles/logos/.
+Les visuels du showroom proviennent du dossier `voiture/webp/` fourni par
+Rimco et sont copiés dans assets-officielles/voiture-webp/. Les logos de
+marque sont copiés dans assets-officielles/logos/.
 """
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -84,15 +84,16 @@ def studio_from_alpha(name: str, out: str, fit=(1120, 500)):
 # HIMLA : rendu officiel transparent, posé sur fond studio (aucun détourage)
 studio_from_alpha("himla-officiel.png", "officiel-himla.webp")
 
-# Showroom : visuels fournis par Rimco (dossier voiture/), fond studio commun
+# Showroom : visuels WebP fournis par Rimco (voiture/webp/), fond studio commun.
+# Versions transparentes haute définition, sans détourage maison.
 SHOWROOM = [
-    ("voiture/voiture-arrizo5.png", "showroom-arrizo5.webp"),
-    ("voiture/voiture-tiggo2pro.png", "showroom-tiggo2pro.webp"),
-    ("voiture/voiture-tiggo4pro.png", "showroom-tiggo4pro.webp"),
-    ("voiture/voiture-tiggo7pro.png", "showroom-tiggo7pro.webp"),
-    ("voiture/voiture-tiggo8pro.avif", "showroom-tiggo8pro.webp"),
-    ("voiture/voiture-tank500.png", "showroom-tank500.webp"),
-    ("voiture/voiture-himla.png", "showroom-himla.webp"),
+    ("voiture-webp/voiture-arrizo5.webp", "showroom-arrizo5.webp"),
+    ("voiture-webp/voiture-tiggo2pro.webp", "showroom-tiggo2pro.webp"),
+    ("voiture-webp/voiture-tiggo4pro.webp", "showroom-tiggo4pro.webp"),
+    ("voiture-webp/voiture-tiggo7pro.webp", "showroom-tiggo7pro.webp"),
+    ("voiture-webp/voiture-tiggo8pro.webp", "showroom-tiggo8pro.webp"),
+    ("voiture-webp/voiture-tank500.webp", "showroom-tank500.webp"),
+    ("voiture-webp/voiture-himla.webp", "showroom-himla.webp"),
 ]
 for source, output in SHOWROOM:
     studio_from_alpha(source, output, fit=(1120, 560))
