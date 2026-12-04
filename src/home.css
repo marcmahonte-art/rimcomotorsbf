@@ -1,7 +1,7 @@
 /* ==========================================================================
-   PS MOTOR OUAGA 2000 — Page d'accueil.
+   RIMCO MOTORS OUAGA 2000 — Page d'accueil.
    Structure éditoriale dCarList (hero, catégories, annonces, parcours, contact)
-   aux couleurs PS Motor : blanc, #050911, #151413, rouge #e10600.
+   aux couleurs Rimco Motors : blanc, #050911, #151413, rouge #e10600.
    Ne s'applique qu'à index.html : toutes les classes sont préfixées .kl-.
    ========================================================================== */
 
@@ -1111,11 +1111,11 @@
   }
 }
 
-/* --------------------------------------------------------------- Catégories dCarList (Popular Cars by Category) */
+/* --------------------------------------------------------------- Catégories de véhicules */
 
 .kl-cats {
   display: block;
-  padding: 84px 0 72px;
+  padding: 92px 0 84px;
   background: var(--kl-bg);
   border-bottom: 1px solid var(--kl-line);
   overflow: hidden;
@@ -1123,224 +1123,269 @@
 
 .kl-cats__head {
   text-align: center;
-  max-width: 640px;
-  margin: 0 auto 32px;
+  max-width: 680px;
+  margin: 0 auto 30px;
 }
 
 .kl-cats__eyebrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 14px;
-  color: var(--kl-muted);
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #8d8a84;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
+/* Filet gris terminé par un point rouge, de part et d'autre du libellé. */
 .kl-cats__eyebrow::before,
 .kl-cats__eyebrow::after {
   content: "";
-  width: 36px;
-  height: 1px;
-  background: var(--kl-line-strong);
+  width: 42px;
+  height: 5px;
+  background-image:
+    radial-gradient(circle at center, #dd4b26 1.7px, transparent 1.8px),
+    linear-gradient(var(--kl-line-strong), var(--kl-line-strong));
+  background-size: 5px 5px, 100% 1px;
+  background-repeat: no-repeat;
+}
+
+.kl-cats__eyebrow::before {
+  background-position: right center, left center;
+}
+
+.kl-cats__eyebrow::after {
+  background-position: left center, right center;
+}
+
+.kl-cats__head .kl-h2 {
+  font-size: clamp(32px, 3.9vw, 50px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
 }
 
 .kl-cats__head .kl-lead {
-  margin: 14px auto 0;
+  max-width: 54ch;
+  margin: 16px auto 0;
+  font-size: 14.5px;
+  color: #6f6b65;
 }
+
+/* Filtres par carrosserie */
 
 .kl-cats__pills-wrap {
   display: flex;
   justify-content: center;
-  margin-bottom: 42px;
+  margin-bottom: 48px;
+  padding: 0 var(--kl-pad);
 }
 
 .kl-cats__pills {
   display: inline-flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px;
-  padding: 5px;
-  background: #f2f2f0;
-  border-radius: 999px;
+  gap: 2px;
+  padding: 6px;
+  background: #f4f3f0;
+  border-radius: 12px;
 }
 
 .kl-cats__pill {
-  padding: 10px 18px;
+  padding: 11px 16px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 8px;
   background: transparent;
-  color: var(--kl-ink);
-  font: 500 13px/1 var(--sy-font, "Plus Jakarta Sans", sans-serif);
+  color: #45413c;
+  font: 500 12.5px/1 var(--sy-font, "Plus Jakarta Sans", sans-serif);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
 }
 
 .kl-cats__pill:hover {
-  background: rgba(5, 9, 17, 0.08);
+  background: rgba(5, 9, 17, 0.06);
+  color: #151413;
 }
 
-.kl-cats__pill.is-active {
-  background: #050911;
+.kl-cats__pill.is-active,
+.kl-cats__pill.is-active:hover {
+  background: #141414;
   color: #ffffff;
 }
+
+/* Scène : véhicule précédent / actif / suivant */
 
 .kl-cats__stage {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.85fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
   align-items: center;
-  gap: 28px;
-  max-width: 1180px;
-  margin: 0 auto 32px;
+  gap: 12px;
+  max-width: 1280px;
+  margin: 0 auto 30px;
+  padding: 0 72px;
 }
 
 .kl-cats__slot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  justify-content: flex-end;
+  gap: 10px;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--kl-ink);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 240ms ease, opacity 240ms ease;
+  transition: transform 260ms ease;
 }
 
 .kl-cats__slot img {
-  width: 100%;
-  height: auto;
   display: block;
+  width: auto;
+  max-width: 100%;
+  height: clamp(124px, 13vw, 186px);
   object-fit: contain;
-}
-
-.kl-cats__slot--prev,
-.kl-cats__slot--next {
-  opacity: 0.85;
-  transform: scale(0.92);
+  mix-blend-mode: multiply;
 }
 
 .kl-cats__slot--prev:hover,
 .kl-cats__slot--next:hover {
-  opacity: 1;
-  transform: scale(0.96);
+  transform: translateY(-4px);
 }
 
-.kl-cats__slot--active {
-  transform: scale(1);
+.kl-cats__slot--active img {
+  height: clamp(186px, 20vw, 286px);
+}
+
+.kl-cats__slot--active:hover img {
+  transform: translateY(-4px);
+  transition: transform 260ms ease;
 }
 
 .kl-cats__model {
+  margin-top: 2px;
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   color: var(--kl-ink);
+  text-align: center;
 }
 
 .kl-cats__badge {
   display: inline-block;
-  padding: 6px 14px;
-  border-radius: 6px;
-  background: #fff1ef;
-  color: var(--kl-red);
-  font-size: 11px;
+  padding: 5px 11px;
+  border-radius: 5px;
+  background: #fdeee9;
+  color: #d9502a;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
+  white-space: nowrap;
 }
 
 .kl-cats__badge--active {
-  padding: 8px 18px;
-  font-size: 12px;
+  padding: 6px 13px;
+  font-size: 11px;
 }
 
 .kl-cats__arrow {
   position: absolute;
-  top: 44%;
+  top: 42%;
   z-index: 3;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--kl-line);
+  border: 1px solid #e8e6e2;
   border-radius: 50%;
   background: #ffffff;
   color: var(--kl-ink);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 22px rgba(20, 20, 20, 0.09);
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .kl-cats__arrow:hover {
-  background: #050911;
-  border-color: #050911;
+  background: #141414;
+  border-color: #141414;
   color: #ffffff;
 }
 
 .kl-cats__arrow--prev {
-  left: 12px;
+  left: 0;
 }
 
 .kl-cats__arrow--next {
-  right: 12px;
+  right: 0;
 }
+
+/* Miniatures */
 
 .kl-cats__thumbs {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
+  padding: 0 var(--kl-pad);
 }
 
 .kl-cats__thumb {
-  width: 58px;
-  height: 44px;
+  width: 56px;
+  height: 40px;
   padding: 4px;
-  border: 1px solid var(--kl-line);
-  border-radius: 6px;
+  border: 1px solid #e8e6e2;
+  border-radius: 7px;
   background: #ffffff;
   cursor: pointer;
-  transition: border-color 160ms ease, transform 160ms ease;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .kl-cats__thumb img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  display: block;
+  mix-blend-mode: multiply;
 }
 
 .kl-cats__thumb:hover {
-  border-color: var(--kl-ink);
+  border-color: #b9b5ae;
   transform: translateY(-2px);
 }
 
 .kl-cats__thumb.is-active {
-  border: 2px solid #050911;
+  border-color: #141414;
+  box-shadow: inset 0 0 0 1px #141414;
 }
 
 @media (max-width: 899px) {
   .kl-cats {
-    padding: 60px 0 52px;
+    padding: 64px 0 56px;
   }
 
   .kl-cats__pills {
-    border-radius: 14px;
+    border-radius: 12px;
   }
 
   .kl-cats__stage {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 20px;
+    padding: 0 56px;
   }
 
   .kl-cats__slot--prev,
   .kl-cats__slot--next {
     display: none;
+  }
+
+  .kl-cats__slot--active img {
+    height: clamp(150px, 34vw, 230px);
   }
 
   .kl-cats__arrow--prev {

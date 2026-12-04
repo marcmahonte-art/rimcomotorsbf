@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PS MOTOR OUAGA 2000 — Pages éditoriales.
+   RIMCO MOTORS OUAGA 2000 — Pages éditoriales.
    Design system : Plus Jakarta Sans, blanc, #151413, #66625C, #C8C8C8, #DFDFDF, rouge #e10600.
    ========================================================================== */
 
@@ -13,7 +13,7 @@
   --sy-soft: #dfdfdf;
   --sy-accent: #0e0e0e;
   --sy-accent-hover: #2b2a27;
-  /* Accent PS Motor : noir profond + rouge vif (#e10600). */
+  /* Accent Rimco Motors : noir profond + rouge vif (#e10600). */
   --sy-red: #e10600;
   --sy-red-hover: #c00500;
   --sy-on-accent: #ffffff;
@@ -424,6 +424,11 @@ html {
   grid-column: span 6;
 }
 
+/* Cartes de hauteur naturelle : évite les grands vides dans la carte la plus courte. */
+.sy-grid--start {
+  align-items: start;
+}
+
 .sy-grid--3 > * {
   grid-column: span 4;
 }
@@ -779,6 +784,52 @@ html {
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: 32% 20%;
+}
+
+/* Variante paysage : utilisée quand la photo est un plan large du showroom. */
+.sy-portrait--wide {
+  max-width: none;
+}
+
+.sy-portrait--wide img {
+  aspect-ratio: 16 / 10;
+  object-position: 50% 58%;
+}
+
+/* Étapes numérotées (processus de commande) */
+.sy-steps {
+  list-style: none;
+  margin: 22px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sy-steps li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+}
+
+.sy-steps li > span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid var(--sy-line, #e4e4e4);
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sy-ink, #151413);
+}
+
+.sy-steps li > p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--sy-muted, #66625c);
 }
 
 .sy-institution .sy-eyebrow {

@@ -1,6 +1,6 @@
 import './request-configurator.css';
 
-export const WHATSAPP_NUMBER = '22656797777';
+export const WHATSAPP_NUMBER = '22654622174';
 
 export interface ChoiceGroup {
   id: string;
@@ -123,7 +123,7 @@ export class RequestConfigurator extends HTMLElement {
         <span class="rw__config-summary-title">Votre demande</span>
         <div class="rw__config-row"><span>Véhicule vu</span><strong data-summary="vehicle">—</strong></div>
         ${summaryRows}
-        <p class="rw__config-note">Les budgets sont des tranches indicatives à adapter à la clientèle de PS Motor.</p>
+        <p class="rw__config-note">Les budgets sont des tranches indicatives à adapter à la clientèle de Rimco Motors.</p>
       </div>
       <div class="rw__config-actions">
         <button class="rw__config-back" type="button" data-config-back hidden>Retour</button>
@@ -219,7 +219,7 @@ export class RequestConfigurator extends HTMLElement {
   private send(): void {
     if (!this.isComplete()) return;
     const lines = [
-      'Bonjour PS Motor,',
+      'Bonjour Rimco Motors,',
       `Véhicule vu : ${this.vehicleName || 'Showroom'}`,
       `Motorisation : ${this.answers['motorisation']} · ${this.answers['transmission']}`,
       `État : ${this.answers['etat']}`,

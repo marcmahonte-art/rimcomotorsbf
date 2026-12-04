@@ -1,5 +1,5 @@
-/* PS Motor — interactions de la page d'accueil.
-   Filtres de la grille « Arrivées récentes » + recherche du hero.
+/* Rimco Motors — interactions de la page d'accueil.
+   Filtres de la grille « Arrivées » + recherche du hero.
    Ne touche à aucune autre page : tout est scopé sur [data-kl-grid]. */
 
 const grid = document.querySelector('[data-kl-grid]');
@@ -158,14 +158,12 @@ if (catCarousel) {
   const nextLabel = catCarousel.querySelector('[data-cat-next-label]');
 
   const items = [
-    { cat: 'Berline Sport', model: 'Changan UNI-V' },
-    { cat: 'SUV Luxe', model: 'Mercedes-Benz GLE' },
-    { cat: '4x4', model: 'Jetour Traveller T2' },
-    { cat: 'SUV Compact', model: 'Landwind X7 2.0T' },
-    { cat: 'Crossover', model: 'Mazda CX-5' },
-    { cat: 'Grand SUV', model: 'Skynomad SUV' },
-    { cat: 'Berline Hybride', model: 'Toyota Camry SE Hybrid' },
-    { cat: 'SUV Familial', model: 'Zotye T700' },
+    { cat: 'Berline', model: 'Arrizo 5' },
+    { cat: 'SUV Compact', model: 'Tiggo 2 Pro' },
+    { cat: 'SUV', model: 'Tiggo 4 Pro' },
+    { cat: 'SUV Familial', model: 'Tiggo 7 Pro' },
+    { cat: 'Grand SUV', model: 'Tiggo 8 Pro' },
+    { cat: '4x4', model: 'Tank 500' },
   ].map((item, idx) => ({
     ...item,
     src: thumbs[idx]?.querySelector('img')?.getAttribute('src') || '',

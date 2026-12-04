@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60" role="img" aria-label="Chery">
+  <g fill="none" stroke="#2b2b2b" stroke-width="4">
+    <ellipse cx="100" cy="21" rx="30" ry="11"/>
+    <path d="M74 25 100 10l26 15"/>
+  </g>
+  <text x="100" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" letter-spacing="2" fill="#2b2b2b">CHERY</text>
+</svg>
