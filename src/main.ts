@@ -56,38 +56,44 @@ const CATALOG: CatalogData = {
     {
       name: 'Arrizo 5',
       description: 'Berline Chery, rouge — élégante et économique.',
-      image: './src/assets/images/rimco/arrizo5.webp',
+      image: './src/assets/images/rimco/showroom-arrizo5.webp',
       products: ['gt3-jantes', 'gt3-sellerie', 'gt3-aero'],
     },
     {
       name: 'Tiggo 2 Pro',
       description: 'SUV urbain Chery, gris — compact et connecté.',
-      image: './src/assets/images/rimco/officiel-tiggo2pro.webp',
+      image: './src/assets/images/rimco/showroom-tiggo2pro.webp',
       products: ['296-jantes', '296-sellerie', '296-aero'],
     },
     {
       name: 'Tiggo 7 Pro',
       description: 'SUV familial Chery, gris — confort et connectivité.',
-      image: './src/assets/images/rimco/officiel-tiggo7pro.webp',
+      image: './src/assets/images/rimco/showroom-tiggo7pro.webp',
       products: ['db12-jantes', 'db12-sellerie', 'db12-aero'],
     },
     {
       name: 'Tiggo 8 Pro',
       description: 'Grand SUV Chery, violet — espace et technologies.',
-      image: './src/assets/images/rimco/officiel-tiggo8pro.webp',
+      image: './src/assets/images/rimco/showroom-tiggo8pro.webp',
       products: ['sto-jantes', 'sto-sellerie', 'sto-aero'],
     },
     {
       name: 'GWM Tank 500',
       description: 'GWM Tank 500, blanc — robustesse et fiabilité.',
-      image: './src/assets/images/rimco/officiel-gwm-tank500.webp',
+      image: './src/assets/images/rimco/showroom-tank500.webp',
       products: ['gt-ev-jantes', 'gt-ev-sellerie', 'gt-ev-aero'],
     },
     {
       name: 'Tiggo 4 Pro',
       description: 'SUV Chery Tiggo 4 Pro, gris — officiel Chery.',
-      image: './src/assets/images/rimco/officiel-tiggo4pro.webp',
+      image: './src/assets/images/rimco/showroom-tiggo4pro.webp',
       products: ['db11-jantes', 'db11-sellerie', 'db11-aero'],
+    },
+    {
+      name: 'HIMLA',
+      description: 'Pick-up 4x4 Chery, vert olive — robustesse et polyvalence.',
+      image: './src/assets/images/rimco/showroom-himla.webp',
+      products: ['himla-jantes', 'himla-sellerie', 'himla-aero'],
     },
   ],
   items: [
@@ -341,6 +347,48 @@ const CATALOG: CatalogData = {
         { id: 10607, a: true, o: ['Brillant'] },
         { id: 10608, a: true, o: ['Satiné'] },
         { id: 10609, a: true, o: ['Carbone Teinté'] },
+      ],
+    },
+    {
+      id: 'himla-jantes',
+      name: 'Jantes alliage',
+      type: 'Train roulant',
+      modelName: 'HIMLA',
+      price: 8200,
+      image: './src/assets/images/part_forged_wheel_1795459065168.jpg',
+      sizes: ['17" Acier', '18" Alliage', '20" Or'],
+      variants: [
+        { id: 10701, a: true, o: ['17" Acier'] },
+        { id: 10702, a: true, o: ['18" Alliage'] },
+        { id: 10703, a: true, o: ['20" Or'] },
+      ],
+    },
+    {
+      id: 'himla-sellerie',
+      name: 'Sellerie et habillage',
+      type: 'Habitacle',
+      modelName: 'HIMLA',
+      price: 5800,
+      image: './src/assets/images/part_sport_seat_1795459064793.jpg',
+      sizes: ['Tissu Renforcé', 'Cuir Vert Olive', 'Cuir Noir'],
+      variants: [
+        { id: 10704, a: true, o: ['Tissu Renforcé'] },
+        { id: 10705, a: true, o: ['Cuir Vert Olive'] },
+        { id: 10706, a: true, o: ['Cuir Noir'] },
+      ],
+    },
+    {
+      id: 'himla-aero',
+      name: 'Kit carrosserie',
+      type: 'Extérieur',
+      modelName: 'HIMLA',
+      price: 9600,
+      image: './src/assets/images/part_carbon_aero_1795459065577.jpg',
+      sizes: ['Arceau Noir', 'Marchepieds', 'Bâche de Benne'],
+      variants: [
+        { id: 10707, a: true, o: ['Arceau Noir'] },
+        { id: 10708, a: true, o: ['Marchepieds'] },
+        { id: 10709, a: true, o: ['Bâche de Benne'] },
       ],
     },
   ],
@@ -653,8 +701,8 @@ class StylingBag {
 const bag = new StylingBag();
 
 class RunwaySection extends HTMLElement {
-  private readonly LOOK_COUNT = 6;
-  private readonly BODY_COUNT = 12;
+  private lookCount = 1;
+  private bodyCount = 2;
   private readonly K = 95;
   private readonly C = 2 * Math.sqrt(95);
 
@@ -749,6 +797,7 @@ class RunwaySection extends HTMLElement {
     this.lbName = this.querySelector('[data-rw-lb-name]') as HTMLElement;
 
     this.heroes = Array.from(this.querySelectorAll('[data-rw-hero]'));
+    this.lookCount = Math.max(1, this.heroes.length);
     this.ticks = Array.from(this.querySelectorAll('[data-rw-tick]'));
     this.panels = Array.from(this.querySelectorAll('[data-rw-panel]'));
     this.mountConfigurator();
@@ -785,7 +834,7 @@ class RunwaySection extends HTMLElement {
     }
 
     this.classList.add('rw--js');
-    this.style.setProperty('--rw-progress', (1 / this.LOOK_COUNT).toFixed(3));
+    this.style.setProperty('--rw-progress', (1 / this.lookCount).toFixed(3));
     this.setStill(startOffset === 0);
     this.measure();
     this.setIndex(0, true);
@@ -826,7 +875,7 @@ class RunwaySection extends HTMLElement {
   }
 
   private wrapN(val: number): number {
-    return ((val % this.BODY_COUNT) + this.BODY_COUNT) % this.BODY_COUNT;
+    return ((val % this.bodyCount) + this.bodyCount) % this.bodyCount;
   }
 
   private initBodies(): void {
@@ -844,7 +893,7 @@ class RunwaySection extends HTMLElement {
     this.bodies = allModels.map((el, a) => ({
       el,
       hit: el.querySelector('.rw__hit') as HTMLButtonElement | null,
-      index: a % this.LOOK_COUNT,
+      index: a % this.lookCount,
       a,
       x: 0,
       g: 0,
@@ -855,6 +904,7 @@ class RunwaySection extends HTMLElement {
       blurStr: '',
       w: 0,
     }));
+    this.bodyCount = Math.max(2, this.bodies.length);
   }
 
   private initImages(): void {
@@ -1410,9 +1460,9 @@ class RunwaySection extends HTMLElement {
   private getBodyRank(s: BodyState): number {
     const base = Math.round(this.target);
     if (this.mode() === 'ring') {
-      let k = (s.a - base) % this.BODY_COUNT;
-      if (k > this.BODY_COUNT / 2) k -= this.BODY_COUNT;
-      if (k <= -this.BODY_COUNT / 2) k += this.BODY_COUNT;
+      let k = (s.a - base) % this.bodyCount;
+      if (k > this.bodyCount / 2) k -= this.bodyCount;
+      if (k <= -this.bodyCount / 2) k += this.bodyCount;
       return k;
     }
     return this.wrapN(s.a - base);
@@ -1615,7 +1665,7 @@ class RunwaySection extends HTMLElement {
 
       for (const s of this.bodies) {
         const goal = this.wrapN(s.a - this.target);
-        if (Math.abs(goal - s.prevGoal) > this.BODY_COUNT / 2) {
+        if (Math.abs(goal - s.prevGoal) > this.bodyCount / 2) {
           s.trip = true;
           s.from = s.x;
         }
@@ -1708,7 +1758,7 @@ class RunwaySection extends HTMLElement {
       const heroH = this.modelH * this.fs;
       const floor = Math.min(this.H - 34, Math.max(this.H * 0.42, (this.H + heroH) / 2));
       const horizon = 0.36 * this.H;
-      const step = (Math.PI * 2) / this.BODY_COUNT;
+      const step = (Math.PI * 2) / this.bodyCount;
 
       for (const s of this.bodies) {
         let phi = ((s.a - this.cur) * step) % (Math.PI * 2);
@@ -1802,16 +1852,16 @@ class RunwaySection extends HTMLElement {
 
   public go(i: number): void {
     if (i === this.index && this.still) return;
-    let d = (i - this.index) % this.LOOK_COUNT;
-    if (d < 0) d += this.LOOK_COUNT;
-    if (d > 3) d -= this.LOOK_COUNT;
+    let d = (i - this.index) % this.lookCount;
+    if (d < 0) d += this.lookCount;
+    if (d > this.lookCount / 2) d -= this.lookCount;
     this.moveTo(Math.round(this.target) + d);
   }
 
   public moveTo(T: number): void {
     this.target = T;
     this.setStill(false);
-    const nextIdx = ((T % this.LOOK_COUNT) + this.LOOK_COUNT) % this.LOOK_COUNT;
+    const nextIdx = ((T % this.lookCount) + this.lookCount) % this.lookCount;
     this.setIndex(nextIdx, false);
     this.kick();
   }
@@ -1831,7 +1881,7 @@ class RunwaySection extends HTMLElement {
 
   private setIndex(i: number, silent: boolean): void {
     const prevIdx = this.index;
-    this.index = ((i % this.LOOK_COUNT) + this.LOOK_COUNT) % this.LOOK_COUNT;
+    this.index = ((i % this.lookCount) + this.lookCount) % this.lookCount;
 
     if (this.index !== prevIdx) {
       this.mountConfigurator();
@@ -1858,7 +1908,7 @@ class RunwaySection extends HTMLElement {
       this.closeSheet();
     }
 
-    this.style.setProperty('--rw-progress', ((this.index + 1) / this.LOOK_COUNT).toFixed(3));
+    this.style.setProperty('--rw-progress', ((this.index + 1) / this.lookCount).toFixed(3));
 
     this.heroes.forEach((hero, idx) => {
       hero.classList.remove('was');

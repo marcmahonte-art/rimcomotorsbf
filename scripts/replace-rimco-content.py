@@ -150,10 +150,10 @@ arrivees = f'''<section class="kl-section" id="arrivees" aria-labelledby="arrive
 t = sub_once(t, r'<section class="kl-section" id="arrivees".*?</section>', arrivees, "section arrivages")
 
 # Marques : Chery + GWM uniquement
-group = '''                <img src="/src/assets/images/brands/brand-chery-rimco.svg" alt="Chery" width="140" height="40" />
-                <img src="/src/assets/images/brands/brand-gwm-rimco.svg" alt="Great Wall Motors (GWM)" width="140" height="40" />
-                <img src="/src/assets/images/brands/brand-chery-rimco.svg" alt="Chery" width="140" height="40" />
-                <img src="/src/assets/images/brands/brand-gwm-rimco.svg" alt="Great Wall Motors (GWM)" width="140" height="40" />'''
+group = '''                <img src="/src/assets/images/brands/chery-logo-officiel.webp" alt="Chery" width="140" height="40" />
+                <img src="/src/assets/images/brands/gwm-logo-officiel.webp" alt="Great Wall Motors (GWM)" width="140" height="40" />
+                <img src="/src/assets/images/brands/chery-logo-officiel.webp" alt="Chery" width="140" height="40" />
+                <img src="/src/assets/images/brands/gwm-logo-officiel.webp" alt="Great Wall Motors (GWM)" width="140" height="40" />'''
 group_hidden = group.replace('alt="Chery"', 'alt=""').replace('alt="Great Wall Motors (GWM)"', 'alt=""')
 t = sub_once(t, r'<div class="sy-marquee__group">.*?</div>', '<div class="sy-marquee__group">\n' + group + '\n              </div>', "marque group")
 t = sub_once(t, r'<div class="sy-marquee__group" aria-hidden="true">.*?</div>', '<div class="sy-marquee__group" aria-hidden="true">\n' + group_hidden + '\n              </div>', "marque group hidden")
@@ -211,7 +211,7 @@ services = '''        <div class="sy-grid sy-grid--2">
         <article class="sy-card">
           <span class="sy-card-index">02</span>
           <h3>Distribution Chery &amp; GWM</h3>
-          <p>Gamme Chery : Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 7 Pro, Tiggo 8 Pro et Arrizo 5. Rimco Motors est le distributeur exclusif GWM au Burkina Faso.</p>
+          <p>Gamme Chery : Tiggo 2 Pro, Tiggo 4 Pro, Tiggo 7 Pro, Tiggo 8 Pro, Arrizo 5 et HIMLA. Rimco Motors est le distributeur exclusif GWM au Burkina Faso.</p>
         </article>
         <article class="sy-card">
           <span class="sy-card-index">03</span>

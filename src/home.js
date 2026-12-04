@@ -164,6 +164,7 @@ if (catCarousel) {
     { cat: 'SUV Familial', model: 'Tiggo 7 Pro' },
     { cat: 'Grand SUV', model: 'Tiggo 8 Pro' },
     { cat: '4x4', model: 'Tank 500' },
+    { cat: 'Pick-up 4x4', model: 'HIMLA' },
   ].map((item, idx) => ({
     ...item,
     src: thumbs[idx]?.querySelector('img')?.getAttribute('src') || '',

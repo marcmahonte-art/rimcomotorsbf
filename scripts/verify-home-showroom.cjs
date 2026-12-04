@@ -46,6 +46,12 @@ const { chromium } = require('C:/Users/Lenovo/AppData/Local/npm-cache/_npx/2334a
     console.log('apres clic tick 3, modele actif:', active);
     await page.screenshot({ path: 'apercus/home/17-runway-model3.png' });
   }
+  if (ticks.length >= 7) {
+    await ticks[6].click();
+    await page.waitForTimeout(1400);
+    const active = await page.evaluate(() => document.querySelector('.kl-runway [data-rw-hero].is-on')?.getAttribute('data-name'));
+    console.log('apres clic tick 7, modele actif:', active);
+  }
 
   console.log('errors:', errors.length ? errors.join(' | ') : 'none');
   await browser.close();

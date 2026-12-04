@@ -14,8 +14,9 @@ CARS = [
     ("officiel-tiggo7pro.webp", "Tiggo 7 Pro", "chery", "suv", "Rouge", "SUV familial alliant confort, connectivité et sécurité.", "SUV Familial"),
     ("officiel-tiggo8pro.webp", "Tiggo 8 Pro", "chery", "suv", "Violet", "Grand SUV haut de gamme, espace et technologies avancées.", "Grand SUV"),
     ("officiel-gwm-tank500.webp", "Tank 500", "gwm", "4x4", "Blanc", "4x4 GWM robuste pour les trajets exigeants et les longues distances.", "4x4"),
+    ("officiel-himla.webp", "HIMLA", "chery", "4x4", "Vert olive", "Pick-up 4x4 Chery, robuste et polyvalent — prêt pour le travail comme pour l’aventure.", "Pick-up 4x4"),
 ]
-PILLS = ["Berline", "SUV Compact", "SUV", "SUV Familial", "Grand SUV", "4x4 GWM"]
+PILLS = ["Berline", "SUV Compact", "SUV", "SUV Familial", "Grand SUV", "4x4 GWM", "Pick-up 4x4"]
 
 
 def sub_once(text, pattern, replacement, label, flags=re.S):
