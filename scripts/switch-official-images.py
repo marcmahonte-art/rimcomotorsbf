@@ -7,14 +7,15 @@ ROOT = Path(__file__).resolve().parents[1]
 IMG = "/src/assets/images/rimco"
 WA = "https://wa.me/22654622174?text=Bonjour%20Rimco%20Motors%2C%20"
 
+# Visuels showroom fournis par Rimco (dossier voiture/), fond studio clair homogène.
 CARS = [
-    ("arrizo5.webp", "Arrizo 5", "chery", "berline", "Rouge", "Berline Chery élégante et économique : confort et efficacité.", "Berline"),
-    ("officiel-tiggo2pro.webp", "Tiggo 2 Pro", "chery", "suv", "Gris", "SUV urbain compact, conçu pour une clientèle jeune et dynamique.", "SUV Compact"),
-    ("officiel-tiggo4pro.webp", "Tiggo 4 Pro", "chery", "suv", "Gris", "SUV polyvalent, pensé pour la famille comme pour la ville.", "SUV"),
-    ("officiel-tiggo7pro.webp", "Tiggo 7 Pro", "chery", "suv", "Rouge", "SUV familial alliant confort, connectivité et sécurité.", "SUV Familial"),
-    ("officiel-tiggo8pro.webp", "Tiggo 8 Pro", "chery", "suv", "Violet", "Grand SUV haut de gamme, espace et technologies avancées.", "Grand SUV"),
-    ("officiel-gwm-tank500.webp", "Tank 500", "gwm", "4x4", "Blanc", "4x4 GWM robuste pour les trajets exigeants et les longues distances.", "4x4"),
-    ("officiel-himla.webp", "HIMLA", "chery", "4x4", "Vert olive", "Pick-up 4x4 Chery, robuste et polyvalent — prêt pour le travail comme pour l’aventure.", "Pick-up 4x4"),
+    ("showroom-arrizo5.webp", "Arrizo 5", "chery", "berline", "Rouge", "Berline Chery élégante et économique : confort et efficacité.", "Berline"),
+    ("showroom-tiggo2pro.webp", "Tiggo 2 Pro", "chery", "suv", "Gris", "SUV urbain compact, conçu pour une clientèle jeune et dynamique.", "SUV Compact"),
+    ("showroom-tiggo4pro.webp", "Tiggo 4 Pro", "chery", "suv", "Gris", "SUV polyvalent, pensé pour la famille comme pour la ville.", "SUV"),
+    ("showroom-tiggo7pro.webp", "Tiggo 7 Pro", "chery", "suv", "Rouge", "SUV familial alliant confort, connectivité et sécurité.", "SUV Familial"),
+    ("showroom-tiggo8pro.webp", "Tiggo 8 Pro", "chery", "suv", "Violet", "Grand SUV haut de gamme, espace et technologies avancées.", "Grand SUV"),
+    ("showroom-tank500.webp", "Tank 500", "gwm", "4x4", "Blanc", "4x4 GWM robuste pour les trajets exigeants et les longues distances.", "4x4"),
+    ("showroom-himla.webp", "HIMLA", "chery", "4x4", "Vert olive", "Pick-up 4x4 Chery, robuste et polyvalent — prêt pour le travail comme pour l’aventure.", "Pick-up 4x4"),
 ]
 PILLS = ["Berline", "SUV Compact", "SUV", "SUV Familial", "Grand SUV", "4x4 GWM", "Pick-up 4x4"]
 
