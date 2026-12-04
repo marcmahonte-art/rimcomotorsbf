@@ -18,7 +18,7 @@ Rimco et sont copiés dans assets-officielles/voiture-webp/. Les logos de
 marque sont copiés dans assets-officielles/logos/.
 """
 from pathlib import Path
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "assets-officielles"
@@ -50,12 +50,11 @@ cover("chery-tiggo8pro-officiel.jpg", "officiel-tiggo8pro.webp")
 cover("gwm-tank500-officiel.jpg", "officiel-gwm-tank500.webp")
 cover("gwm-haval-officiel.jpg", "officiel-gwm-haval.webp")
 
-def studio_from_alpha(name: str, out: str, fit=(1120, 500)):
-    """Compose un rendu constructeur transparent sur un fond studio clair."""
+def transparent_from_alpha(name: str, out: str, fit=(1120, 500), pad=28):
+    """Garde la transparence d'origine, y compris les ombres intégrées au visuel."""
     im = Image.open(SRC / name).convert("RGBA")
     bbox = im.getchannel("A").getbbox()
     if bbox:
-        pad = 12
         im = im.crop((
             max(0, bbox[0] - pad), max(0, bbox[1] - pad),
             min(im.width, bbox[2] + pad), min(im.height, bbox[3] + pad),
@@ -65,27 +64,19 @@ def studio_from_alpha(name: str, out: str, fit=(1120, 500)):
     im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
 
     tw, th = TARGET
-    bg = Image.new("RGB", TARGET, "#eef1f4")
-    draw = ImageDraw.Draw(bg)
-    top, bottom = (248, 249, 251), (216, 221, 227)
-    for y in range(th):
-        t = y / max(1, th - 1)
-        color = tuple(round(top[i] + (bottom[i] - top[i]) * t) for i in range(3))
-        draw.line((0, y, tw, y), fill=color)
-
-    canvas = bg.convert("RGBA")
+    canvas = Image.new("RGBA", TARGET, (0, 0, 0, 0))
     x = (tw - im.width) // 2
     y = round(th * 0.56) - im.height // 2
     canvas.alpha_composite(im, (x, y))
-    canvas.convert("RGB").save(OUT / out, "WEBP", quality=90, method=6)
-    print(out, TARGET)
+    canvas.save(OUT / out, "WEBP", quality=92, method=6)
+    print(out, TARGET, "RGBA transparent")
 
 
-# HIMLA : rendu officiel transparent, posé sur fond studio (aucun détourage)
-studio_from_alpha("himla-officiel.png", "officiel-himla.webp")
+# HIMLA : rendu officiel transparent conservé tel quel (aucun détourage)
+transparent_from_alpha("himla-officiel.png", "officiel-himla.webp")
 
-# Showroom : visuels WebP fournis par Rimco (voiture/webp/), fond studio commun.
-# Versions transparentes haute définition, sans détourage maison.
+# Showroom : visuels WebP fournis par Rimco (voiture/webp/), fond réellement transparent.
+# Les ombres présentes dans les fichiers d'origine sont conservées telles quelles.
 SHOWROOM = [
     ("voiture-webp/voiture-arrizo5.webp", "showroom-arrizo5.webp"),
     ("voiture-webp/voiture-tiggo2pro.webp", "showroom-tiggo2pro.webp"),
@@ -96,7 +87,7 @@ SHOWROOM = [
     ("voiture-webp/voiture-himla.webp", "showroom-himla.webp"),
 ]
 for source, output in SHOWROOM:
-    studio_from_alpha(source, output, fit=(1120, 560))
+    transparent_from_alpha(source, output, fit=(1120, 560))
 
 BRAND_OUT = ROOT / "src/assets/images/brands"
 BRAND_OUT.mkdir(parents=True, exist_ok=True)
