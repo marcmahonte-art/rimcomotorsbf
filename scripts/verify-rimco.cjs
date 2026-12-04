@@ -37,7 +37,7 @@ fs.mkdirSync(OUT, { recursive: true });
 
   // Accueil : sections clés
   await page.goto('http://127.0.0.1:3015/index.html', { waitUntil: 'networkidle' });
-  for (const [sel, file] of [['#arrivees', 'arrivees'], ['#nous-trouver', 'contact'], ['#pourquoi-rimco-motors', 'pourquoi'], ['.kl-brands', 'marques'], ['.sy-footer', 'footer']]) {
+  for (const [sel, file] of [['.kl-cats', 'categories'], ['#arrivees', 'arrivees'], ['#nous-trouver', 'contact'], ['#pourquoi-rimco-motors', 'pourquoi'], ['.kl-brands', 'marques'], ['.sy-footer', 'footer']]) {
     const el = await page.$(sel);
     if (el) {
       await el.scrollIntoViewIfNeeded();
